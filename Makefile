@@ -17,8 +17,14 @@ thread-pool-test:
 	$(CXX) $(CXXFLAGS) -pthread -o thread_pool/thread_pool_test thread_pool/thread_pool_test.cpp
 	./thread_pool/thread_pool_test
 
+.PHONY: spreadsheet-test
+spreadsheet-test:
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -DBOOST_NO_CXX98_FUNCTION_BASE -o spreadsheet/spreadsheet_test spreadsheet/spreadsheet_test.cpp
+	./spreadsheet/spreadsheet_test
+
 clean:
 	rm -f hashmap/hashmap_test
 	rm -f in_memory_kv/in_memory_kv_test
 	rm -f lru_cache_with_ttl/lru_cache_with_ttl_test
 	rm -f thread_pool/thread_pool_test
+	rm -f spreadsheet/spreadsheet_test
