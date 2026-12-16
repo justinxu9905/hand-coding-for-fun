@@ -13,7 +13,12 @@ lru-cache-with-ttl-test:
 	$(CXX) $(CXXFLAGS) -o lru_cache_with_ttl/lru_cache_with_ttl_test lru_cache_with_ttl/lru_cache_with_ttl_test.cpp
 	./lru_cache_with_ttl/lru_cache_with_ttl_test
 
+thread-pool-test:
+	$(CXX) $(CXXFLAGS) -pthread -o thread_pool/thread_pool_test thread_pool/thread_pool_test.cpp
+	./thread_pool/thread_pool_test
+
 clean:
 	rm -f hashmap/hashmap_test
 	rm -f in_memory_kv/in_memory_kv_test
 	rm -f lru_cache_with_ttl/lru_cache_with_ttl_test
+	rm -f thread_pool/thread_pool_test
