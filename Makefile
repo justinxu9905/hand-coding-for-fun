@@ -1,5 +1,6 @@
 CXX = g++
 CXXFLAGS = -std=c++17 -Wall -Wextra
+GO ?= $(if $(GOROOT),$(GOROOT)/bin/go,go)
 
 hashmap-test:
 	$(CXX) $(CXXFLAGS) -o hashmap/hashmap_test hashmap/hashmap_test.cpp
@@ -21,6 +22,10 @@ thread-pool-test:
 spreadsheet-test:
 	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -DBOOST_NO_CXX98_FUNCTION_BASE -o spreadsheet/spreadsheet_test spreadsheet/spreadsheet_test.cpp
 	./spreadsheet/spreadsheet_test
+
+.PHONY: raft-test
+raft-test:
+	"$(GO)" test -v raft/raft.go raft/raft_test.go
 
 clean:
 	rm -f hashmap/hashmap_test
