@@ -31,9 +31,15 @@ spreadsheet-test:
 raft-test:
 	"$(GO)" test -v raft/raft.go raft/raft_test.go
 
+.PHONY: in-memory-graph-store-test
+in-memory-graph-store-test:
+	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -o in_memory_graph_store/in_memory_graph_store_test in_memory_graph_store/in_memory_graph_store_test.cpp
+	./in_memory_graph_store/in_memory_graph_store_test
+
 clean:
 	rm -f hashmap/hashmap_test
 	rm -f in_memory_kv/in_memory_kv_test
 	rm -f lru_cache_with_ttl/lru_cache_with_ttl_test
 	rm -f thread_pool/thread_pool_test
 	rm -f spreadsheet/spreadsheet_test
+	rm -f in_memory_graph_store/in_memory_graph_store_test
